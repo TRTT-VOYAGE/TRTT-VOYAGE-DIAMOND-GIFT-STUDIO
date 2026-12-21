@@ -8,13 +8,13 @@ HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 
 class NavigationAccessibilityTests(unittest.TestCase):
     def test_search_input_has_an_accessible_name(self):
-        match = re.search(r'<input\\b[^>]*id="searchQuery"[^>]*>', HTML)
+        match = re.search(r'<input\b[^>]*id="searchQuery"[^>]*>', HTML)
         self.assertIsNotNone(match)
         self.assertIn('aria-label="Search the eight learning sections"', match.group(0))
 
     def test_travel_toggle_controls_a_collapsed_menu(self):
-        button = re.search(r'<button\\b[^>]*id="travelToggle"[^>]*>', HTML)
-        menu = re.search(r'<section\\b[^>]*id="travelMega"[^>]*>', HTML)
+        button = re.search(r'<button\b[^>]*id="travelToggle"[^>]*>', HTML)
+        menu = re.search(r'<section\b[^>]*id="travelMega"[^>]*>', HTML)
         self.assertIsNotNone(button)
         self.assertIsNotNone(menu)
         self.assertIn('aria-expanded="false"', button.group(0))
