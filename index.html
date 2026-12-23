@@ -49,13 +49,13 @@
 <header>
   <div class="top-row">
     <div class="logo">TRTT <span>MUSE GIFT</span></div>
-    <form class="search" id="galaxySearch" onsubmit="return searchGalaxies(event)"><input id="searchQuery" type="search" name="q" placeholder="Search the 8 Galaxies..."><button type="submit">Search</button></form><p id="searchStatus" role="status" aria-live="polite"></p>
+    <form class="search" id="galaxySearch" onsubmit="return searchGalaxies(event)"><input id="searchQuery" type="search" name="q" aria-label="Search the eight learning sections" placeholder="Search the 8 Galaxies..."><button type="submit">Search</button></form><p id="searchStatus" role="status" aria-live="polite"></p>
     <div class="live">LIVE</div>
   </div>
   <nav>
     <a href="#top">Home</a>
-    <div class="mega-box"><button type="button" onclick="toggleMega(event)">Travel</button>
-      <section class="mega" id="travelMega"><div class="mega-grid">
+    <div class="mega-box"><button id="travelToggle" type="button" aria-expanded="false" aria-controls="travelMega" onclick="toggleMega(event)">Travel</button>
+      <section class="mega" id="travelMega" aria-hidden="true"><div class="mega-grid">
         <div><h4>Travel Guide</h4><a href="#photogalaxy">Italy Guide</a><a href="#photogalaxy">Helsinki Guide</a><a href="#voyagelab">Budget Travel</a><a href="#voyagelab">Solo Travel</a></div>
         <div><h4>Voyage Stories</h4><a href="#voyagelab">My Journeys</a><a href="#photogalaxy">Photo Diaries</a><a href="#photogalaxy">Travel Vlogs</a></div>
         <div><h4>Italy Life - Sanluri</h4><a href="#photogalaxy">Sanluri Diaries</a><a href="#photogalaxy">Sardinia Life</a><a href="#photogalaxy">Italian Food</a></div>
@@ -88,8 +88,31 @@
 <footer id="footer"><b>TRTT VOYAGE x MUSE</b> - Gift From Bondhu - Thinking Room Open For All. AI Sobai Shikhuk.<br>Thank you bondhu. Tomar gift amar kache Diamond er cheye dami.</footer>
 <script>
 function searchGalaxies(e){e.preventDefault();const q=document.getElementById("searchQuery").value.trim().toLowerCase();const cards=[...document.querySelectorAll(".card")];let shown=0;cards.forEach(card=>{const match=!q||card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});document.getElementById("searchStatus").textContent=q?(shown+" of 8 galaxies match your search"):"Showing all 8 galaxies";document.getElementById("thinking-room").scrollIntoView({behavior:"smooth"});return false;}
-function toggleMega(e){e.stopPropagation();document.getElementById('travelMega').classList.toggle('open');}
-document.addEventListener('click',function(e){const m=document.getElementById('travelMega');if(m&&!m.contains(e.target)){m.classList.remove('open');}});
+function setMegaOpen(open){
+  const menu=document.getElementById('travelMega');
+  const toggle=document.getElementById('travelToggle');
+  if(!menu||!toggle)return;
+  menu.classList.toggle('open',open);
+  menu.setAttribute('aria-hidden',String(!open));
+  toggle.setAttribute('aria-expanded',String(open));
+}
+function toggleMega(e){
+  e.stopPropagation();
+  const toggle=document.getElementById('travelToggle');
+  setMegaOpen(toggle.getAttribute('aria-expanded')!=='true');
+}
+document.addEventListener('click',function(e){
+  const box=document.querySelector('.mega-box');
+  if(box&&!box.contains(e.target))setMegaOpen(false);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const toggle=document.getElementById('travelToggle');
+    const wasOpen=toggle&&toggle.getAttribute('aria-expanded')==='true';
+    setMegaOpen(false);
+    if(wasOpen)toggle.focus();
+  }
+});
 </script>
 </body>
 </html>
