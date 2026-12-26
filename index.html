@@ -8,6 +8,8 @@
   :root{--pink:#E98BAF;--piyaji:#B77991;--kathali:#D6A542;--midnight:#11152D;--white:#FFFFFF}
   *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
   body{background:var(--midnight);color:var(--white)}
+  .skip-link{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;padding:12px 16px;background:var(--pink);color:var(--midnight);z-index:2000;border-radius:8px;font-weight:800}
   header{background:var(--midnight);position:sticky;top:0;z-index:1000;border-bottom:2px solid var(--pink)}
   .top-row{display:flex;align-items:center;gap:16px;padding:12px 20px}
   .logo{font-size:22px;font-weight:900;white-space:nowrap}
@@ -45,6 +47,7 @@
 </style>
 </head>
 <body id="top">
+<a class="skip-link" href="#thinking-room">Skip to Thinking Room</a>
 <!-- TRTT VOYAGE x MUSE - GIFT REPO - APPROVED - MON THEKE BANA -->
 <header>
   <div class="top-row">

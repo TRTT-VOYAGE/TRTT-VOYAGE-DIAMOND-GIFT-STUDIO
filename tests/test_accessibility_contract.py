@@ -32,6 +32,11 @@ class NavigationAccessibilityTests(unittest.TestCase):
         self.assertIn("setMegaOpen(false)", HTML)
         self.assertIn("if(wasOpen)toggle.focus()", HTML)
 
+    def test_skip_link_targets_main_learning_section(self):
+        self.assertIn('<a class="skip-link" href="#thinking-room">Skip to Thinking Room</a>', HTML)
+        self.assertIn('id="thinking-room"', HTML)
+        self.assertIn(".skip-link:focus", HTML)
+
     def test_outside_click_closes_menu(self):
         self.assertIn("document.addEventListener('click'", HTML)
         self.assertIn("if(box&&!box.contains(e.target))setMegaOpen(false)", HTML)
